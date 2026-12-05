@@ -3,34 +3,29 @@ title = BLE Scanner
 package.name = blescanner
 package.domain = org.example
 
-# Исходники
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 
-# Версия приложения
 version = 1.0.0
 
-# Требования (КРИТИЧНО!)
 requirements = python3,kivy,bleak,plyer,android
 
-# Разрешения Android (для BLE!)
 android.permissions = BLUETOOTH, BLUETOOTH_ADMIN, BLUETOOTH_SCAN, BLUETOOTH_CONNECT, ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION
 
-# API уровни (согласованы)
 android.api = 34
-android.minapi = 21
-android.ndk_api = 33
+android.minapi = 24
+android.ndk_api = 24
 
-# Версии SDK/NDK (стабильные)
-android.sdk = 34
-android.ndk = 25b
-android.build_tools_version = 34.0.0
+# ЖЕСТКО ЗАДАЕМ ВЕРСИЮ (кавычки обязательны для надежности)
+android.build_tools_version = "34.0.0"
+android.ndk = "25b"
 
-# Архитектура
-android.archs = arm64-v8a, armeabi-v7a
-
-# Разрешить установку на внешнее хранилище
+android.accept_sdk_license = True
+android.archs = arm64-v8a
 android.allow_backup = True
 
-# Логирование (2 = подробно)
 log_level = 2
+
+[buildozer]
+log_level = 2
+warn_on_root = 1
