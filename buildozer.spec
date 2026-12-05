@@ -16,9 +16,9 @@ android.api = 34
 android.minapi = 24
 android.ndk_api = 24
 
-# ЖЕСТКО ЗАДАЕМ ВЕРСИЮ (кавычки обязательны для надежности)
-android.build_tools_version = "34.0.0"
-android.ndk = "25b"
+# ВАЖНО: БЕЗ КАВЫЧЕК!
+android.build_tools_version = 34.0.0
+android.ndk = 25b
 
 android.accept_sdk_license = True
 android.archs = arm64-v8a
