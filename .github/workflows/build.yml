@@ -41,7 +41,7 @@ jobs:
           pip install --upgrade buildozer cython==0.29.33
           echo "$HOME/.local/bin" >> $GITHUB_PATH
       
-      # !!! КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ 1: Полное удаление кэша Buildozer !!!
+      # !!! КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ 1: Полное удаление кэша Buildozer (возможно поможет) !!!
       - name: Clean Buildozer Cache
         run: |
           rm -rf ~/.buildozer
