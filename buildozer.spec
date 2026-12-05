@@ -7,7 +7,7 @@ package.domain = org.example
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 
-# Версии
+# Версии #
 version = 1.0.0
 
 # Требования (КРИТИЧНО!)
