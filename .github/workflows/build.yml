@@ -24,6 +24,10 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+
+      # !!! КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ: Правильно настраивает пути к sdkmanager !!!
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
       
       - name: Install system dependencies
         run: |
@@ -41,18 +45,16 @@ jobs:
           pip install --upgrade buildozer cython==0.29.33
           echo "$HOME/.local/bin" >> $GITHUB_PATH
       
-      # !!! КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ 1: Полное удаление кэша Buildozer (возможно поможет) !!!
       - name: Clean Buildozer Cache
         run: |
           rm -rf ~/.buildozer
           echo "Кэш Buildozer полностью очищен"
       
-      # !!! КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ 2: Предварительная установка стабильных tools !!!
       - name: Pre-install stable Android Build Tools
         run: |
+          # Теперь sdkmanager точно будет найден благодаря шагу Setup Android SDK
           yes | sdkmanager --licenses
-          # Принудительно ставим стабильную версию 33.0.0 и platform 33
-          sdkmanager "build-tools;33.0.0" "platforms;android-33"
+          sdkmanager "build-tools;34.0.0" "platforms;android-34"
       
       - name: Build APK
         run: buildozer android debug
