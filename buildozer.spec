@@ -8,7 +8,11 @@ source.include_exts = py,png,jpg,kv,atlas
 
 version = 1.0.0
 
-requirements = python3,kivy,bleak,plyer,android
+# КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ:
+# 1. python3.11 вместо python3 (избавляет от ошибки cp314)
+# 2. Фиксированные стабильные версии kivy и bleak
+# 3. Добавлены setuptools и wheel для корректной сборки
+requirements = python3.11,kivy==2.3.0,bleak==0.21.1,plyer,android,setuptools,wheel
 
 android.permissions = BLUETOOTH, BLUETOOTH_ADMIN, BLUETOOTH_SCAN, BLUETOOTH_CONNECT, ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION
 
@@ -16,7 +20,6 @@ android.api = 34
 android.minapi = 24
 android.ndk_api = 24
 
-# ВАЖНО: БЕЗ КАВЫЧЕК!
 android.build_tools_version = 34.0.0
 android.ndk = 25b
 
