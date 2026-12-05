@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60 # Защита от бесконечной зависания
+    timeout-minutes: 60
     
     steps:
       - name: Checkout code
@@ -19,7 +19,6 @@ jobs:
         with:
           python-version: '3.10'
       
-      # !!! КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ: Принудительно используем Java 17 !!!
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
@@ -40,19 +39,23 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install --upgrade buildozer cython==0.29.33
-          # Добавляем путь к bin, чтобы команда buildozer точно находилась
           echo "$HOME/.local/bin" >> $GITHUB_PATH
       
-      # !!! КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ: Принимаем лицензии ДО сборки !!!
-      - name: Accept Android SDK licenses
+      # !!! КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ 1: Полное удаление кэша Buildozer !!!
+      - name: Clean Buildozer Cache
         run: |
-          yes | sdkmanager --licenses || true
+          rm -rf ~/.buildozer
+          echo "Кэш Buildozer полностью очищен"
+      
+      # !!! КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ 2: Предварительная установка стабильных tools !!!
+      - name: Pre-install stable Android Build Tools
+        run: |
+          yes | sdkmanager --licenses
+          # Принудительно ставим стабильную версию 33.0.0 и platform 33
+          sdkmanager "build-tools;33.0.0" "platforms;android-33"
       
       - name: Build APK
-        run: |
-          # Очищаем старые кэши, если они есть
-          rm -rf ~/.buildozer/android/platform/android-sdk/build-tools/38.0.0rc1
-          buildozer android debug
+        run: buildozer android debug
       
       - name: Upload APK
         uses: actions/upload-artifact@v4
