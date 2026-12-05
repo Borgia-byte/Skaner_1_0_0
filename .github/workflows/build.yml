@@ -7,66 +7,78 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-      
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
-      
-      # Используем Java 17 — стабильная версия для Android
+          python-version: '3.11'
+
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-      
+
       - name: Install system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            build-essential git python3-dev \
-            ffmpeg zlib1g-dev \
-            autoconf automake libtool \
-            pkg-config zip lld \
-            unzip wget curl
-      
+            build-essential git python3-dev ffmpeg \
+            zlib1g-dev libffi-dev libssl-dev \
+            autoconf automake libtool libltdl-dev \
+            pkg-config zip unzip wget curl lld ant
+
       - name: Install buildozer
         run: |
           python -m pip install --upgrade pip
-          pip install --upgrade buildozer cython==0.29.33
-          echo "$HOME/.local/bin" >> $GITHUB_PATH
-      
-      # !!! КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ: Используем ПРЕДУСТАНОВЛЕННЫЙ Android SDK !!!
-      # На ubuntu-latest он уже лежит в /usr/local/lib/android/sdk
-      - name: Accept Android SDK licenses
+          pip install buildozer==1.5.0 cython==0.29.36
+
+      - name: Setup Android SDK path
         run: |
-          # Находим sdkmanager в предустановленном SDK
-          SDKMANAGER=$(find /usr/local/lib/android/sdk/cmdline-tools -name "sdkmanager" -type f 2>/dev/null | head -n 1)
-          echo "Using sdkmanager: $SDKMANAGER"
-          yes | $SDKMANAGER --licenses || true
-      
-      # Очищаем кэш Buildozer, чтобы избежать старых ошибок
-      - name: Clean Buildozer Cache
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> $GITHUB_PATH
+          echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
+
+      - name: Pre-install stable build-tools
         run: |
-          rm -rf ~/.buildozer
-          echo "Кэш очищен"
-      
-      # !!! ВАЖНО: Указываем Buildozer использовать системный SDK !!!
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          # Устанавливаем ТОЛЬКО 34.0.0
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          sdkmanager --list_installed | grep "build-tools;34.0.0"
+
+      - name: Clean buildozer cache
+        run: rm -rf ~/.buildozer
+
       - name: Build APK
         env:
-          ANDROID_HOME: /usr/local/lib/android/sdk
-          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+          # ЖЕСТКОЕ ПЕРЕОПРЕДЕЛЕНИЕ: заставляем python-for-android использовать эту версию
+          P4A_build_tools_version: "34.0.0"
+          ANDROID_BUILD_TOOLS_VERSION: "34.0.0"
         run: buildozer android debug
-      
+
       - name: Upload APK
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: ble-scanner-apk
           path: bin/*.apk
           retention-days: 30
+
+      - name: Upload build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            .buildozer/android/platform/build-*/build.log
+            *.log
+          retention-days: 7
