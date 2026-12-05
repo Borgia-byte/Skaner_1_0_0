@@ -14,18 +14,16 @@ version = 1.0.0
 requirements = python3,kivy,bleak,asyncio,plyer
 
 # Разрешения Android (для BLE!)
-android.permissions = \
-    BLUETOOTH,\
-    BLUETOOTH_ADMIN,\
-    BLUETOOTH_SCAN,\
-    BLUETOOTH_CONNECT,\
-    ACCESS_FINE_LOCATION,\
-    ACCESS_COARSE_LOCATION
+android.permissions = BLUETOOTH, BLUETOOTH_ADMIN, BLUETOOTH_SCAN, BLUETOOTH_CONNECT, ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION
 
 # API уровни
 android.api = 33
 android.minapi = 21
 android.ndk_api = 33
+
+android.sdk = 33
+android.ndk = 25b
+p4a.build_tools_version = 33.0.0
 
 # Архитектура
 android.archs = arm64-v8a, armeabi-v7a
