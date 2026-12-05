@@ -23,7 +23,7 @@ android.ndk_api = 33
 
 android.sdk = 33
 android.ndk = 25b
-p4a.build_tools_version = 33.0.0
+android.build_tools_version = 33.0.0
 
 # Архитектура
 android.archs = arm64-v8a, armeabi-v7a
