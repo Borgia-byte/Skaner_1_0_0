@@ -54,8 +54,15 @@ jobs:
           sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
           sdkmanager --list_installed | grep "build-tools;34.0.0"
 
-      - name: Clean buildozer cache
-        run: rm -rf ~/.buildozer
+      - name: Nuke all buildozer caches
+        run: |
+          echo "Уничтожение глобального кэша..."
+          rm -rf ~/.buildozer
+          echo "Уничтожение локального кэша проекта..."
+          rm -rf .buildozer
+          echo "Проверка остатков:"
+          ls -la ~ | grep buildozer || echo "Глобальный кэш чист"
+          ls -la | grep buildozer || echo "Локальный кэш чист"
 
       - name: Build APK
         env:
