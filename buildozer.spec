@@ -8,9 +8,8 @@ source.include_exts = py,png,jpg,kv,atlas
 
 version = 1.0.0
 
-# КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ:
-# Явно указываем python3.11 (а не просто python3), чтобы избежать Python 3.14 и ошибки с модулем 'cgi'
-requirements = python3.11,kivy==2.2.1,bleak==0.21.1,plyer,android,cython==0.29.33,setuptools,wheel
+# Явно указываем 3.11 + стабильные версии библиотек
+requirements = python3.11,kivy==2.2.1,bleak==0.21.1,plyer,android,setuptools,wheel
 
 android.permissions = BLUETOOTH, BLUETOOTH_ADMIN, BLUETOOTH_SCAN, BLUETOOTH_CONNECT, ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION
 
@@ -30,3 +29,5 @@ log_level = 2
 [buildozer]
 log_level = 2
 warn_on_root = 1
+
+p4a.branch = release-2024.01.17
