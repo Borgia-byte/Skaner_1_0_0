@@ -9,7 +9,7 @@ source.include_exts = py,png,jpg,kv,atlas
 version = 1.0.0
 
 # python3.11 должен быть ПЕРВЫМ в списке
-requirements = python3,kivy==2.3.1,bleak==0.21.1,plyer,android,cython==3.0.11,setuptools,wheel,charset-normalizer==3.4.2
+requirements = python3,kivy==2.3.1,bleak==0.21.1,plyer,android,cython==3.0.11,setuptools,wheel,charset-normalizer==2.1.1
 
 android.permissions = BLUETOOTH, BLUETOOTH_ADMIN, BLUETOOTH_SCAN, BLUETOOTH_CONNECT, ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION
 
